@@ -1,0 +1,3 @@
+# Synthetic fixture. Do not install these example packages.
+demo-dependency>=1
+demo-test-support==2.0

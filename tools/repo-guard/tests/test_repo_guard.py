@@ -38,7 +38,7 @@ jobs:
 """)
         count, rows = audit(self.root)
         self.assertEqual(count, 2)
-        self.assertEqual({f.rule for f in rows}, {"CI001", "CI002", "CI004", "DEP001"})
+        self.assertEqual({f.rule for f in rows}, {"CI001", "CI002", "CI004", "CI007", "DEP001"})
         self.assertTrue(all(f.remediation and len(f.fingerprint) == 64 for f in rows))
         self.assertEqual(rows, audit(self.root)[1])
         self.assertEqual(self.run_cli()[0], 1)
@@ -68,6 +68,8 @@ jobs:
     timeout-minutes: 10
     steps:
     - uses: actions/checkout@{sha}
+      with:
+        persist-credentials: false
   reusable:
     uses: owner/repo/.github/workflows/test.yml@{sha}
 """)

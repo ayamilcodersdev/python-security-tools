@@ -1,0 +1,18 @@
+fail_on = "warning"
+
+[ci]
+max_timeout_minutes = 45
+allowed_write_scopes = ["id-token"]
+
+[dependencies]
+require_hashes = true
+
+[severity]
+DEP001 = "error"
+
+# Optional, exact relative file only. This sample exception does not
+# affect the included demo repository.
+[[exceptions]]
+rule = "DEP001"
+path = "requirements-dev.txt"
+reason = "Dev-only dependencies are reviewed separately."

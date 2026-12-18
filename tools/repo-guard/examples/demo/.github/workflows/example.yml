@@ -1,0 +1,11 @@
+# Synthetic fixture for Repo Guard. Do not copy into active workflows.
+name: Audit fixture
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - name: Fixture step
+      run: echo "synthetic fixture"
