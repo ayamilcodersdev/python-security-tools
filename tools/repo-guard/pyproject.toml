@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ayamil-repo-guard"
+version = "0.1.0"
+description = "Offline Python CLI for defensive CI and dependency policy audits"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+repo-guard = "repo_guard:main"
+
+[tool.setuptools]
+py-modules = ["repo_guard"]
